@@ -15,13 +15,13 @@ public class Playlist {
     // MODIFIES: this
     // EFFECTS: adds given song to playlist
     public void addSong(Song song) {
-        
+        songs.add(song);
     }
 
     // MODIFIES: this
     // EFFECTS: removes given song from playlist
     public void removeSong(Song song) {
-        
+        songs.remove(song);
     }
 
     // EFFECTS: gets songs
