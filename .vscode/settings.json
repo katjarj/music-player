@@ -4,9 +4,15 @@
         "src/test"
     ],
     "java.project.outputPath": "bin",
-    "java.project.referencedLibraries": [
-        "lib/**/*.jar"
-    ],
+    "java.project.referencedLibraries": {
+        "include": [
+            "lib/**/*.jar",
+            "/Users/katja/Downloads/jid3lib-0.6.1-SNAPSHOT.jar"
+        ],
+        "exclude": [
+            "/Users/katja/Downloads/groupdocs-metadata-24.7.jar"
+        ]
+    },
     "java.checkstyle.configuration": "${workspaceFolder}/checkstyle.xml",
     "java.checkstyle.version": "10.2"
 }
