@@ -1,8 +1,5 @@
 package model;
 
-import java.io.FileInputStream;
-import java.io.FileNotFoundException;
-
 public class MP3Player {
 
     private Song nowPlaying;
@@ -17,7 +14,7 @@ public class MP3Player {
         nowPlaying = s;
     }
 
-    public void playSong() throws FileNotFoundException {
+    public void playSong() {
         // play current song
     }
 
