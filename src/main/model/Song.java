@@ -19,9 +19,6 @@ public class Song {
         AbstractID3v2 tag = mp3file.getID3v2Tag();
         title = tag.getSongTitle();
         artist = tag.getLeadArtist();
-        System.out.println("title " + title);
-
-        // other variables will be taken by reading data from MP3
     }
 
     // getters
@@ -32,10 +29,6 @@ public class Song {
 
     public String getArtist() {
         return artist;
-    }
-
-    public String getLength() {
-        return length;
     }
 
     public String getPath() {
