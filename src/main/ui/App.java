@@ -60,23 +60,49 @@ public class App {
     // MODIFIES: this
     // EFFECTS: adds song to playlist based on user inputting song path
     public void addSongToPlaylist() throws IOException, TagException {
-        System.out.println("\nEnter file path of song to add: ");
-        String path = reader.next();
-        Song newSong = new Song(path);
-        playlist.add(newSong);
-        System.out.println("\nAdded song!\n");
+        while (true) {
+            try {
+                System.out.println("\nEnter file path of song to add: ");
+                String path = reader.next();
+                Song newSong = new Song(path);
+                playlist.add(newSong);
+                System.out.println("\nAdded song!\n");
+                break;
+            } catch (IOException e) {
+                System.out.println("\nFile path not found. Try again.");
+                continue;
+            }
+        }
     }
 
     // MODIFIES: this
     // EFFECTS: removes song from playlist based on user inputting song index
     public void removeSongFromPlaylist() {
-        // stub
+        if (playlist.getSongs().isEmpty()) {
+            System.out.println("\nPlaylist is currently empty.\n");
+        } else {
+            while (true) {
+                System.out.println("\nChoose index of song to remove from playlist:");
+                viewPlaylist();
+                int choice = reader.nextInt();
+                if (choice - 1 >= playlist.getSongs().size()) {
+                    System.out.println("\nIndex not in range. Try again.\n");
+                    continue;
+                } else {
+                    Song removed = playlist.getSongs().get(choice - 1);
+                    playlist.remove(removed);
+                    System.out.println("\nSong removed!\n");
+                    break;
+                }
+            }
+        }
     }
 
     // EFFECTS: shuts down app properly
     public void closeApp() {
         System.out.println("\nClosing app...\n");
         reader.close();
+        System.out.println("App closed.\n");
         System.exit(1);
     }
 }
