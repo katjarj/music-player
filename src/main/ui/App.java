@@ -29,6 +29,10 @@ public class App {
 
             if (inp.equals("v")) {
                 viewPlaylist();
+            } else if (inp.equals("a")) {
+                addSongToPlaylist();
+            } else if (inp.equals("r")) {
+                removeSongFromPlaylist();
             } else {
                 System.out.println("choose other input");
             }
@@ -51,6 +55,18 @@ public class App {
                 i++;
             }
         }
+    }
+
+    // MODIFIES: this
+    // EFFECTS: adds song to playlist based on user inputting song path
+    public void addSongToPlaylist() {
+        // stub
+    }
+
+    // MODIFIES: this
+    // EFFECTS: removes song from playlist based on user inputting song index
+    public void removeSongFromPlaylist() {
+        // stub
     }
 
     // EFFECTS: shuts down app properly
