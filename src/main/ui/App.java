@@ -19,13 +19,13 @@ public class App {
         reader = new Scanner(System.in);
 
         System.out.println("\nMP3 PLAYER\n");
-        System.out.println("[V]iew playlist\n[A]dd song\n[R]emove song\n[Q]uit\n");
-        System.out.println("INPUT:\t");
 
-        inp = reader.next();
-        inp = inp.toLowerCase();
+        while (true) {
 
-        while (!inp.equals("q")) {
+            System.out.println("[V]iew playlist\n[A]dd song\n[R]emove song\n[Q]uit\n");
+            System.out.println("INPUT BELOW:");
+            inp = reader.next();
+            inp = inp.toLowerCase();
 
             if (inp.equals("v")) {
                 viewPlaylist();
@@ -33,34 +33,38 @@ public class App {
                 addSongToPlaylist();
             } else if (inp.equals("r")) {
                 removeSongFromPlaylist();
+            } else if (inp.equals("q")) {
+                closeApp();
             } else {
-                System.out.println("choose other input");
+                System.out.println("\nInvalid input, try again.\n");
             }
-            inp = reader.next();
-            inp = inp.toLowerCase();
         }
-
-        closeApp();
     }
 
     // EFFECTS: neatly prints currently saved playlist,
     // will print "playlist is currently empty" if empty
     public void viewPlaylist() {
         if (playlist.getSongs().isEmpty()) {
-            System.out.println("Playlist is currently empty.");
+            System.out.println("\nPlaylist is currently empty.");
         } else {
             int i = 1;
+            System.out.println();
             for (Song s : playlist.getSongs()) {
                 System.out.println("[" + i + "] " + s.getTitle() + " - " + s.getArtist());
                 i++;
             }
         }
+        System.out.println();
     }
 
     // MODIFIES: this
     // EFFECTS: adds song to playlist based on user inputting song path
-    public void addSongToPlaylist() {
-        // stub
+    public void addSongToPlaylist() throws IOException, TagException {
+        System.out.println("\nEnter file path of song to add: ");
+        String path = reader.next();
+        Song newSong = new Song(path);
+        playlist.add(newSong);
+        System.out.println("\nAdded song!\n");
     }
 
     // MODIFIES: this
@@ -71,7 +75,7 @@ public class App {
 
     // EFFECTS: shuts down app properly
     public void closeApp() {
-        System.out.println("Closing app...");
+        System.out.println("\nClosing app...\n");
         reader.close();
         System.exit(1);
     }
