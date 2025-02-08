@@ -59,6 +59,7 @@ public class App {
 
     // MODIFIES: this
     // EFFECTS: adds song to playlist based on user inputting song path
+    // TODO: fix bug that creates random paths for files
     public void addSongToPlaylist() throws IOException, TagException {
         while (true) {
             try {
