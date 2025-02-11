@@ -19,6 +19,6 @@ Why is this project of interest to me?
 ## User Stories
 
 - As a user, I want to add an arbitrary number of songs to my playlist
-- As a user, I want to view the songs in my playlist
+- As a user, I want to view a list of all the songs in my playlist
 - As a user, I want to play the songs in my playlist
 - As a user, I want to pause, resume, and stop a song as it's playing
