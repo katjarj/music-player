@@ -1,34 +1,59 @@
 package model;
 
+import uk.co.caprica.vlcj.component.AudioMediaPlayerComponent;
+import uk.co.caprica.vlcj.player.MediaPlayer;
+import uk.co.caprica.vlcj.player.MediaPlayerEventAdapter;
+
 public class MP3Player {
 
+    private AudioMediaPlayerComponent audioPlayerComponent;
+	private MediaPlayer audioPlayer;
+
     private Song nowPlaying;
-    private Boolean isPaused;
+    private boolean playing;
 
     // constructor
     public MP3Player() {
-        isPaused = false;
+        audioPlayerComponent = new AudioMediaPlayerComponent();
+		audioPlayer = audioPlayerComponent.getMediaPlayer();
+        playing = false;
     }
 
+    // MODIFIES: this
+    // EFFECTS: loads given song into this player
     public void loadSong(Song s) {
-        nowPlaying = s;
+        
     }
 
+    // MODIFIES: this
+    // EFFECTS: plays current song, sets playing to true
     public void playSong() {
-        // play current song
+        
+        }
     }
 
+    // MODIFIES: this
+    // EFFECTS: pauses current song, sets playing to false
     public void pauseSong() {
-        // pause current song
-        isPaused = true;
+        
     }
 
+    // REQUIRES: song has already started
+    // MODIFIES: this
+    // EFFECTS: resumes current song, sets playing to true
     public void resumeSong() {
-        // resume current song
-        isPaused = false;
+        
     }
 
+    // MODIFIES: this
+    // EFFECTS: stops current song, sets playing to false
     public void stopSong() {
-        // stop current song
+        
+    }
+
+    // getters
+    
+    public Song getNowPlaying() {
+        return null;
     }
 }
