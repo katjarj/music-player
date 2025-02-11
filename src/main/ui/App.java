@@ -45,16 +45,48 @@ public class App {
     // will print "playlist is currently empty" if empty
     public void viewPlaylist() {
         if (playlist.getSongs().isEmpty()) {
-            System.out.println("\nPlaylist is currently empty.");
+            System.out.println("\nPlaylist is currently empty.\n");
         } else {
-            int i = 1;
-            System.out.println();
-            for (Song s : playlist.getSongs()) {
-                System.out.println("[" + i + "] " + s.getTitle() + " - " + s.getArtist());
-                i++;
+            viewListWithSongs();
+        }
+    }
+
+    public void viewListWithSongs() {
+        int i = 1;
+        System.out.println();
+        for (Song s : playlist.getSongs()) {
+            System.out.println("[" + i + "] " + s.getTitle() + " - " + s.getArtist());
+            i++;
+        }
+        while (true) {
+            System.out.println("\nWould you like to play a song? (Y/N)");
+            inp = reader.next().toLowerCase();
+            if (inp.equals("n")) {
+                break;
+            } else if (inp.equals("y")) {
+                chooseSong();
+                break;
+            } else {
+                System.out.println("\nInvalid choice, try again.\n");
+                continue;
             }
         }
-        System.out.println();
+    }
+
+    public void chooseSong() {
+        while (true) {
+            System.out.println("\nChoose index of song to play or 0 to quit:");
+            int choice = reader.nextInt();
+            if (choice - 1 >= playlist.getSongs().size()) {
+                System.out.println("\nIndex not in range. Try again.\n");
+                continue;
+            } else if (choice == 0) {
+                break;
+            } else {
+                Song chosenSong = playlist.getSongs().get(choice - 1);
+                useMediaPlayer(chosenSong);
+            }
+        }
     }
 
     // MODIFIES: this
@@ -105,5 +137,33 @@ public class App {
         reader.close();
         System.out.println("App closed.\n");
         System.exit(1);
+    }
+
+    public void useMediaPlayer(Song song) {
+        try {
+            SimpleAudioPlayer audioPlayer = new SimpleAudioPlayer();
+            audioPlayer.setFilePath(song.getPath());
+
+            audioPlayer.play();
+            Scanner sc = new Scanner(System.in);
+
+            while (true) {
+                System.out.println("1. pause");
+                System.out.println("2. resume");
+                System.out.println("3. restart");
+                System.out.println("4. stop");
+                int c = sc.nextInt();
+                audioPlayer.gotoChoice(c);
+                if (c == 4)
+                    break;
+            }
+            sc.close();
+        }
+
+        catch (Exception ex) {
+            System.out.println("Error with playing sound.");
+            ex.printStackTrace();
+
+        }
     }
 }

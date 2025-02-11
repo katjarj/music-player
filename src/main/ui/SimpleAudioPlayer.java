@@ -1,4 +1,4 @@
-package model;
+package ui;
 
 // Java program to play an Audio 
 // file using Clip Object 
@@ -7,7 +7,6 @@ package model;
 
 import java.io.File;
 import java.io.IOException;
-import java.util.Scanner;
 
 import javax.sound.sampled.AudioInputStream;
 import javax.sound.sampled.AudioSystem;
@@ -42,6 +41,10 @@ public class SimpleAudioPlayer {
         clip.open(audioInputStream);
 
         clip.loop(Clip.LOOP_CONTINUOUSLY);
+    }
+
+    public static void main(String[] args) throws Exception {
+        new App();
     }
 
     // Work as the user enters choice
@@ -125,4 +128,9 @@ public class SimpleAudioPlayer {
         clip.loop(Clip.LOOP_CONTINUOUSLY);
     }
 
+    // MODIFIES: this
+    // EFFECTS: sets file path of song to play
+    public void setFilePath(String path) {
+        filePath = path;
+    }
 }
