@@ -1,11 +1,11 @@
-# My Personal Project: MP3 Player
+# My Personal Project: Music Player
 
 ## Proposal
 
-This is an application for CPSC 210's personal project assignment. My proposed project idea is an MP3 player application.
+This is an application for CPSC 210's personal project assignment. My proposed project idea is a music player application.
 
 What will the application do?
-- Allow users to view a list of MP3 files in a user-created playlist
+- Allow users to view a list of WAV files in a user-created playlist
 - Allow users to play, pause, resume, and stop songs
 - Allow users to add and remove songs from their playlist
 
@@ -20,5 +20,5 @@ Why is this project of interest to me?
 
 - As a user, I want to add an arbitrary number of songs to my playlist
 - As a user, I want to view a list of all the songs in my playlist
-- As a user, I want to play the songs in my playlist
+- As a user, I want to individually play the songs in my playlist
 - As a user, I want to pause, resume, and stop a song as it's playing
