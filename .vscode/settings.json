@@ -7,11 +7,11 @@
     "java.project.referencedLibraries": {
         "include": [
             "lib/**/*.jar",
-            "/Users/katja/Downloads/jid3lib-0.6.1-SNAPSHOT.jar",
-            "/Users/katja/Downloads/vlcj-3.0.1.jar"
+            "/Users/katja/Downloads/jid3lib-0.6.1-SNAPSHOT.jar"
         ],
         "exclude": [
-            "/Users/katja/Downloads/groupdocs-metadata-24.7.jar"
+            "/Users/katja/Downloads/groupdocs-metadata-24.7.jar",
+            "lib/vlcj-3.0.1.jar"
         ]
     },
     "java.checkstyle.configuration": "${workspaceFolder}/checkstyle.xml",
