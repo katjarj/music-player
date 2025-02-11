@@ -55,7 +55,7 @@ public class App {
         int i = 1;
         System.out.println();
         for (Song s : playlist.getSongs()) {
-            System.out.println("[" + i + "] " + s.getTitle() + " - " + s.getArtist());
+            System.out.println("[" + i + "] " + s.getPath());
             i++;
         }
         while (true) {

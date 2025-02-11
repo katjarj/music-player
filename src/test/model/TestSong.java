@@ -16,21 +16,15 @@ public class TestSong {
 
     @BeforeEach
     void runBefore() throws IOException, TagException {
-        song1 = new Song("data/jazz1.mp3");
-        song2 = new Song("data/jazz2.mp3");
-        song3 = new Song("data/jazz3.mp3");
+        song1 = new Song("data/jazz1.wav");
+        song2 = new Song("data/jazz2.wav");
+        song3 = new Song("data/jazz3.wav");
     }
 
     @Test
     void testCtor() {
-        assertEquals("Jazz Song 1", song1.getTitle());
-        assertEquals("Artist 1", song1.getArtist());
-    }
-
-    @Test
-    void testSetGenericTitle() {
-        song2.setGenericTitle();
-        assertEquals("data/jazz2.mp3", song2.getTitle());
-        assertEquals("", song2.getArtist());
+        assertEquals("data/jazz1.wav", song1.getPath());
+        assertEquals("data/jazz2.wav", song2.getPath());
+        assertEquals("data/jazz3.wav", song3.getPath());
     }
 }
