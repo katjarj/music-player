@@ -24,7 +24,7 @@ public class App {
 
             System.out.println("[V]iew playlist\n[A]dd song\n[R]emove song\n[Q]uit\n");
             System.out.println("INPUT BELOW:");
-            inp = reader.next();
+            inp = reader.nextLine();
             inp = inp.toLowerCase();
 
             if (inp.equals("v")) {
@@ -85,13 +85,13 @@ public class App {
             } else {
                 Song chosenSong = playlist.getSongs().get(choice - 1);
                 useMediaPlayer(chosenSong);
+                closeApp();
             }
         }
     }
 
     // MODIFIES: this
     // EFFECTS: adds song to playlist based on user inputting song path
-    // TODO: fix bug that creates random paths for files
     public void addSongToPlaylist() throws IOException, TagException {
         while (true) {
             try {
@@ -141,8 +141,7 @@ public class App {
 
     public void useMediaPlayer(Song song) {
         try {
-            SimpleAudioPlayer audioPlayer = new SimpleAudioPlayer();
-            audioPlayer.setFilePath(song.getPath());
+            SimpleAudioPlayer audioPlayer = new SimpleAudioPlayer(song.getPath());
 
             audioPlayer.play();
             Scanner sc = new Scanner(System.in);
@@ -152,7 +151,7 @@ public class App {
                 System.out.println("2. resume");
                 System.out.println("3. restart");
                 System.out.println("4. stop");
-                int c = sc.nextInt();
+                int c = Integer.parseInt(sc.nextLine());
                 audioPlayer.gotoChoice(c);
                 if (c == 4)
                     break;

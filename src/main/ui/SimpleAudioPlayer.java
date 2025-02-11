@@ -27,10 +27,11 @@ public class SimpleAudioPlayer {
     static String filePath;
 
     // constructor to initialize streams and clip
-    public SimpleAudioPlayer()
+    public SimpleAudioPlayer(String path)
             throws UnsupportedAudioFileException,
             IOException, LineUnavailableException {
 
+        filePath = path;
         // create AudioInputStream object
         audioInputStream = AudioSystem.getAudioInputStream(new File(filePath).getAbsoluteFile());
 
@@ -114,9 +115,9 @@ public class SimpleAudioPlayer {
     // Method to stop the audio
     public void stop() throws UnsupportedAudioFileException,
             IOException, LineUnavailableException {
-        currentFrame = 0L;
         clip.stop();
         clip.close();
+        currentFrame = 0L;
     }
 
     // Method to reset audio stream
