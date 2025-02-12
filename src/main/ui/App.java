@@ -24,15 +24,18 @@ public class App {
 
             System.out.println("[V]iew playlist\n[A]dd song\n[R]emove song\n[Q]uit\n");
             System.out.println("INPUT BELOW:");
-            inp = reader.nextLine();
+            inp = reader.next();
             inp = inp.toLowerCase();
 
             if (inp.equals("v")) {
                 viewPlaylist();
+                continue;
             } else if (inp.equals("a")) {
                 addSongToPlaylist();
+                continue;
             } else if (inp.equals("r")) {
                 removeSongFromPlaylist();
+                continue;
             } else if (inp.equals("q")) {
                 closeApp();
             } else {
@@ -116,7 +119,12 @@ public class App {
         } else {
             while (true) {
                 System.out.println("\nChoose index of song to remove from playlist:");
-                viewPlaylist();
+                int i = 1;
+                System.out.println();
+                for (Song s : playlist.getSongs()) {
+                    System.out.println("[" + i + "] " + s.getPath());
+                    i++;
+                }
                 int choice = reader.nextInt();
                 if (choice - 1 >= playlist.getSongs().size()) {
                     System.out.println("\nIndex not in range. Try again.\n");
