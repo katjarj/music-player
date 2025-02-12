@@ -2,7 +2,7 @@
 
 ## Proposal
 
-This is an application for CPSC 210's personal project assignment. My proposed project idea is a music player application.
+This app is created for the CPSC 210 term project assignment. It is a music player that allows a user to add/remove songs from a playlist and play, pause, resume, or stop a selected song.
 
 What will the application do?
 - Allow users to view a list of WAV files in a user-created playlist
