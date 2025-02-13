@@ -25,4 +25,22 @@ public class TestSong {
         assertEquals("data/jazz2.wav", song2.getPath());
         assertEquals("data/jazz3.wav", song3.getPath());
     }
+
+    @Test
+    void testSetTitle() {
+        String title = "Jazz1";
+        song1.setTitle(title);
+        assertEquals(title, song1.getTitle());
+        song2.setTitle("");
+        assertEquals("Unknown Song", song2.getTitle());
+    }
+
+    @Test 
+    void testSetArtist() {
+        String artist = "Jazz Artist";
+        song2.setArtist(artist);
+        assertEquals(artist, song2.getArtist());
+        song1.setTitle("");
+        assertEquals("Unknown Artist", song1.getArtist());
+    }
 }
