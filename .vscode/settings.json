@@ -11,7 +11,8 @@
         ],
         "exclude": [
             "/Users/katja/Downloads/groupdocs-metadata-24.7.jar",
-            "lib/vlcj-3.0.1.jar"
+            "lib/vlcj-3.0.1.jar",
+            "/Users/katja/Downloads/metadata-extractor-2.19.0.jar"
         ]
     },
     "java.checkstyle.configuration": "${workspaceFolder}/checkstyle.xml",
