@@ -34,6 +34,9 @@ public class TestPlaylist {
         testPlaylist.add(song1);
         testList.add(song1);
         assertEquals(testList, testPlaylist.getSongs());
+
+        testPlaylist.add(song1);
+        assertEquals(testList, testPlaylist.getSongs());
     }
 
     @Test
