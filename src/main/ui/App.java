@@ -22,7 +22,7 @@ public class App {
 
             System.out.println("[V]iew playlist\n[A]dd song\n[R]emove song\n[Q]uit\n");
             System.out.println("INPUT BELOW:");
-            inp = reader.next();
+            inp = reader.nextLine();
             inp = inp.toLowerCase();
 
             if (inp.equals("v")) {
@@ -48,17 +48,12 @@ public class App {
         if (playlist.getSongs().isEmpty()) {
             System.out.println("\nPlaylist is currently empty.\n");
         } else {
-            viewListWithSongs();
+            viewSongsToPlay();
         }
     }
 
-    public void viewListWithSongs() {
-        int i = 1;
-        System.out.println();
-        for (Song s : playlist.getSongs()) {
-            System.out.println("[" + i + "] " + s.getPath());
-            i++;
-        }
+    public void viewSongsToPlay() {
+        seeAllSongs();
         while (true) {
             System.out.println("\nWould you like to play a song? (Y/N)");
             inp = reader.next().toLowerCase();
@@ -71,6 +66,15 @@ public class App {
                 System.out.println("\nInvalid choice, try again.\n");
                 continue;
             }
+        }
+    }
+
+    public void seeAllSongs() {
+        int i = 1;
+        System.out.println();
+        for (Song s : playlist.getSongs()) {
+            System.out.println("[" + i + "] " + s.getTitle() + " - " + s.getArtist() + " - " + s.getPath());
+            i++;
         }
     }
 
@@ -97,21 +101,21 @@ public class App {
         while (true) {
             try {
                 System.out.println("\nEnter file path of song to add: ");
-                String path = reader.next();
+                String path = reader.nextLine();
                 Song newSong = new Song(path);
 
                 System.out.println("\nEnter song title: ");
-                String songTitle = reader.next();
+                String songTitle = reader.nextLine();
                 newSong.setTitle(songTitle);
 
                 System.out.println("\nEnter song artist: ");
-                String songArtist = reader.next();
+                String songArtist = reader.nextLine();
                 newSong.setArtist(songArtist);
 
                 playlist.add(newSong);
                 System.out.println("\nAdded song!\n");
                 break;
-                
+
             } catch (IOException e) {
                 System.out.println("\nFile path not found. Try again.");
                 continue;
@@ -127,12 +131,7 @@ public class App {
         } else {
             while (true) {
                 System.out.println("\nChoose index of song to remove from playlist:");
-                int i = 1;
-                System.out.println();
-                for (Song s : playlist.getSongs()) {
-                    System.out.println("[" + i + "] " + s.getPath());
-                    i++;
-                }
+                seeAllSongs();
                 int choice = reader.nextInt();
                 if (choice - 1 >= playlist.getSongs().size()) {
                     System.out.println("\nIndex not in range. Try again.\n");

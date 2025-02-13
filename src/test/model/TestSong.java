@@ -40,7 +40,7 @@ public class TestSong {
         String artist = "Jazz Artist";
         song2.setArtist(artist);
         assertEquals(artist, song2.getArtist());
-        song1.setTitle("");
+        song1.setArtist("");
         assertEquals("Unknown Artist", song1.getArtist());
     }
 }
