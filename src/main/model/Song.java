@@ -17,14 +17,22 @@ public class Song {
     // EFFECTS: adds given title to this song;
     //          if title not given, provide default title
     public void setTitle(String title) {
-
+        if (title.equals("")) {
+            this.title = "Unknown Song";
+        } else {
+            this.title = title;
+        }
     }
 
     // MODIFIES: this
     // EFFECTS: adds given artist to this song;
     //          if artist not given, provide default artist
     public void setArtist(String artist) {
-
+        if (artist.equals("")) {
+            this.artist = "Unknown Artist";
+        } else {
+            this.artist = artist;
+        }
     }
 
     // getters
