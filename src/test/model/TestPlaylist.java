@@ -6,8 +6,6 @@ import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
 
-import org.farng.mp3.TagException;
-
 import java.util.List;
 import java.util.ArrayList;
 
@@ -18,7 +16,7 @@ public class TestPlaylist {
     private List<Song> testList;
 
     @BeforeEach
-    void setup() throws IOException, TagException {
+    void setup() throws IOException {
         testPlaylist = new Playlist();
         song1 = new Song("data/jazz1.mp3");
         testList = new ArrayList<>();

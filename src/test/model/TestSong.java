@@ -6,8 +6,6 @@ import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
 
-import org.farng.mp3.TagException;
-
 public class TestSong {
 
     Song song1;
@@ -15,7 +13,7 @@ public class TestSong {
     Song song3;
 
     @BeforeEach
-    void runBefore() throws IOException, TagException {
+    void runBefore() throws IOException {
         song1 = new Song("data/jazz1.wav");
         song2 = new Song("data/jazz2.wav");
         song3 = new Song("data/jazz3.wav");
