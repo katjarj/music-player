@@ -4,7 +4,7 @@ import java.util.List;
 import java.util.ArrayList;
 
 public class Playlist {
-    
+
     List<Song> songs;
 
     // constructor
@@ -15,7 +15,9 @@ public class Playlist {
     // MODIFIES: this
     // EFFECTS: adds given song to playlist
     public void add(Song song) {
-        songs.add(song);
+        if (!songs.contains(song)) {
+            songs.add(song);
+        }
     }
 
     // MODIFIES: this
