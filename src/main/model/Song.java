@@ -5,10 +5,26 @@ import java.io.IOException;
 public class Song {
 
     private String path;
+    private String title;
+    private String artist;
 
     // construct song with given file path
     public Song(String path) throws IOException {
         this.path = path;
+    }
+
+    // MODIFIES: this
+    // EFFECTS: adds given title to this song;
+    //          if title not given, provide default title
+    public void setTitle(String title) {
+
+    }
+
+    // MODIFIES: this
+    // EFFECTS: adds given artist to this song;
+    //          if artist not given, provide default artist
+    public void setArtist(String artist) {
+
     }
 
     // getters
