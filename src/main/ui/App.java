@@ -3,8 +3,6 @@ package ui;
 import java.io.IOException;
 import java.util.Scanner;
 
-import org.farng.mp3.TagException;
-
 import model.Song;
 import model.Playlist;
 
@@ -14,7 +12,7 @@ public class App {
     private Scanner reader;
     private String inp;
 
-    public App() throws IOException, TagException {
+    public App() throws IOException {
         playlist = new Playlist();
         reader = new Scanner(System.in);
 
@@ -95,15 +93,25 @@ public class App {
 
     // MODIFIES: this
     // EFFECTS: adds song to playlist based on user inputting song path
-    public void addSongToPlaylist() throws IOException, TagException {
+    public void addSongToPlaylist() throws IOException {
         while (true) {
             try {
                 System.out.println("\nEnter file path of song to add: ");
                 String path = reader.next();
                 Song newSong = new Song(path);
+
+                System.out.println("\nEnter song title: ");
+                String songTitle = reader.next();
+                newSong.setTitle(songTitle);
+
+                System.out.println("\nEnter song artist: ");
+                String songArtist = reader.next();
+                newSong.setArtist(songArtist);
+
                 playlist.add(newSong);
                 System.out.println("\nAdded song!\n");
                 break;
+                
             } catch (IOException e) {
                 System.out.println("\nFile path not found. Try again.");
                 continue;
