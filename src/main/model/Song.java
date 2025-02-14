@@ -12,6 +12,7 @@ public class Song {
 
     // construct song with given file path
     public Song(String path) throws IOException {
+        // usage of File is to determine path validity
         File f = new File(path);
         if (f.isFile()) {
             this.path = path;
