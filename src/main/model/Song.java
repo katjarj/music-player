@@ -1,6 +1,7 @@
 package model;
 
 import java.io.IOException;
+import java.io.File;
 
 // a class representing a song with a file path, name, and artist
 public class Song {
@@ -11,7 +12,12 @@ public class Song {
 
     // construct song with given file path
     public Song(String path) throws IOException {
-        this.path = path;
+        File f = new File(path);
+        if (f.isFile()) {
+            this.path = path;
+        } else {
+            throw new IOException();
+        }
     }
 
     // MODIFIES: this

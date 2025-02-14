@@ -3,7 +3,7 @@ package ui;
 // Java program to play an Audio 
 // file using Clip Object 
 
-// Code borrowed, modified from https://www.geeksforgeeks.org/play-audio-file-using-java/
+// Code sourced, modified from https://www.geeksforgeeks.org/play-audio-file-using-java/
 
 import java.io.File;
 import java.io.IOException;

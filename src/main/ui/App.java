@@ -162,6 +162,7 @@ public class App {
             Scanner sc = new Scanner(System.in);
 
             while (true) {
+                System.out.println("\nMusic Controller:");
                 System.out.println("1. pause");
                 System.out.println("2. resume");
                 System.out.println("3. restart");
