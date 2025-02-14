@@ -3,6 +3,7 @@ package model;
 import java.util.List;
 import java.util.ArrayList;
 
+// a class representing a playlist that contains songs
 public class Playlist {
 
     List<Song> songs;

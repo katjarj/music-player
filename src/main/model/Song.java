@@ -2,6 +2,7 @@ package model;
 
 import java.io.IOException;
 
+// a class representing a song with a file path, name, and artist
 public class Song {
 
     private String path;
