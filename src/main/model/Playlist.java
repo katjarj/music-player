@@ -1,10 +1,16 @@
 package model;
 
 import java.util.List;
+
+import org.json.JSONArray;
+import org.json.JSONObject;
+
 import java.util.ArrayList;
 
+import persistence.Writable;
+
 // a class representing a playlist that contains songs
-public class Playlist {
+public class Playlist implements Writable {
 
     List<Song> songs;
 
@@ -30,5 +36,24 @@ public class Playlist {
     // EFFECTS: gets songs
     public List<Song> getSongs() {
         return songs;
+    }
+
+    // allows for JSON representation
+    @Override
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        json.put("songs", songsToJson());
+        return json;
+    }
+
+    // EFFECTS: returns things in this playlist as a JSON array
+    private JSONArray songsToJson() {
+        JSONArray jsonArray = new JSONArray();
+
+        for (Song s : songs) {
+            jsonArray.put(s.toJson());
+        }
+
+        return jsonArray;
     }
 }

@@ -1,10 +1,15 @@
 package model;
 
 import java.io.IOException;
+
+import org.json.JSONObject;
+
+import persistence.Writable;
+
 import java.io.File;
 
 // a class representing a song with a file path, name, and artist
-public class Song {
+public class Song implements Writable {
 
     private String path;
     private String title;
@@ -23,7 +28,7 @@ public class Song {
 
     // MODIFIES: this
     // EFFECTS: adds given title to this song;
-    //          if title not given, provide default title
+    // if title not given, provide default title
     public void setTitle(String title) {
         if (title.equals("")) {
             this.title = "Unknown Song";
@@ -34,7 +39,7 @@ public class Song {
 
     // MODIFIES: this
     // EFFECTS: adds given artist to this song;
-    //          if artist not given, provide default artist
+    // if artist not given, provide default artist
     public void setArtist(String artist) {
         if (artist.equals("")) {
             this.artist = "Unknown Artist";
@@ -55,5 +60,20 @@ public class Song {
 
     public String getArtist() {
         return artist;
+    }
+
+    // EFFECTS: returns string representation of this song
+    public String toString() {
+        return title + " - " + artist + " - " + path;
+    }
+
+    // allows for JSON representation
+    @Override
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        json.put("title", title);
+        json.put("artist", artist);
+        json.put("path", path);
+        return json;
     }
 }
