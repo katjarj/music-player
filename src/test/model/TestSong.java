@@ -43,4 +43,11 @@ public class TestSong {
         song1.setArtist("");
         assertEquals("Unknown Artist", song1.getArtist());
     }
+
+    @Test
+    void testToString() {
+        song1.setTitle("jazz1");
+        song1.setArtist("artist1");
+        assertEquals("jazz1 - artist1 - data/jazz1.wav", song1.toString());
+    }
 }
