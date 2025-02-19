@@ -193,12 +193,24 @@ public class App {
 
     // EFFECTS: saves the playlist to file
     private void savePlaylist() {
-
+        try {
+            jsonWriter.open();
+            jsonWriter.write(playlist);
+            jsonWriter.close();
+            System.out.println("Saved playlist to " + JSON_STORE);
+        } catch (FileNotFoundException e) {
+            System.out.println("Unable to write to file: " + JSON_STORE);
+        }
     }
 
     // MODIFIES: this
     // EFFECTS: loads playlist from file
     private void loadPlaylist() {
-
+        try {
+            playlist = jsonReader.read();
+            System.out.println("Loaded playlist from " + JSON_STORE);
+        } catch (IOException e) {
+            System.out.println("Unable to read from file: " + JSON_STORE);
+        }
     }
 }
