@@ -22,3 +22,5 @@ Why is this project of interest to me?
 - As a user, I want to view a list of all the songs in my playlist
 - As a user, I want to individually play the songs in my playlist
 - As a user, I want to pause, resume, and stop a song as it's playing
+- As a user, I want to have the option of saving my playlist to a file before quitting the application
+- As a user, I want to have the option of loading a playlist from a file
