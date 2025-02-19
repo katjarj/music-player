@@ -1,20 +1,31 @@
 package ui;
 
+import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.util.Scanner;
 
 import model.Song;
 import model.Playlist;
 
+import persistence.JSONWriter;
+import persistence.JSONReader;
+
 public class App {
+
+    private static final String JSON_STORE = "./data/playlist.json";
 
     private Playlist playlist;
     private Scanner reader;
     private String inp;
 
+    private JSONWriter jsonWriter;
+    private JSONReader jsonReader;
+
     public App() throws IOException {
         playlist = new Playlist();
         reader = new Scanner(System.in);
+        jsonWriter = new JSONWriter(JSON_STORE);
+        jsonReader = new JSONReader(JSON_STORE);
 
         System.out.println("\nMP3 PLAYER\n");
 
@@ -178,5 +189,16 @@ public class App {
             ex.printStackTrace();
 
         }
+    }
+
+    // EFFECTS: saves the playlist to file
+    private void savePlaylist() {
+
+    }
+
+    // MODIFIES: this
+    // EFFECTS: loads playlist from file
+    private void loadPlaylist() {
+
     }
 }
