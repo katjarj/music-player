@@ -44,7 +44,7 @@ class TestJSONReader extends TestJSON {
             List<Song> songs = playlist.getSongs();
             assertEquals(2, songs.size());
             checkSong("jazz1", "jazzartist1", "data/jazz1.wav", songs.get(0));
-            checkSong("jazz1", "jazzartist2", "data/jazz2.wav", songs.get(1));
+            checkSong("jazz2", "jazzartist2", "data/jazz2.wav", songs.get(1));
         } catch (IOException e) {
             fail("Couldn't read from file");
         }
