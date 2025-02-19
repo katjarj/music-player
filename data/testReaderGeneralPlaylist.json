@@ -1,0 +1,14 @@
+{
+    "songs": [
+        {
+            "title": "jazz1",
+            "artist": "jazzartist1",
+            "path": "data/jazz1.wav"
+        },
+        {
+            "title": "jazz2",
+            "artist": "jazzartist2",
+            "path": "data/jazz2.wav"
+        }
+    ]
+}
