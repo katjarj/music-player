@@ -31,7 +31,7 @@ public class App {
 
         while (true) {
 
-            System.out.println("[V]iew playlist\n[A]dd song\n[R]emove song\n[Q]uit\n");
+            System.out.println("[V]iew playlist\n[A]dd song\n[R]emove song\n[S]ave playlist\n[L]oad playlist from file\n[Q]uit\n");
             System.out.println("INPUT BELOW:");
             inp = reader.nextLine();
             inp = inp.toLowerCase();
@@ -44,6 +44,12 @@ public class App {
                 continue;
             } else if (inp.equals("r")) {
                 removeSongFromPlaylist();
+                continue;
+            } else if (inp.equals("s")) {
+                savePlaylist();
+                continue;
+            } else if (inp.equals("l")) {
+                loadPlaylist();
                 continue;
             } else if (inp.equals("q")) {
                 closeApp();
