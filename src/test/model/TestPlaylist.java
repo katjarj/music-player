@@ -18,7 +18,7 @@ public class TestPlaylist {
     @BeforeEach
     void setup() throws IOException {
         testPlaylist = new Playlist();
-        song1 = new Song("data/jazz1.mp3");
+        song1 = new Song("data/jazz1.wav");
         testList = new ArrayList<>();
     }
 
