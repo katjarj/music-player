@@ -70,11 +70,9 @@ public class App {
     }
 
     public void seeAllSongs() {
-        int i = 1;
         System.out.println();
         for (Song s : playlist.getSongs()) {
-            System.out.println("[" + i + "] " + s.getTitle() + " - " + s.getArtist() + " - " + s.getPath());
-            i++;
+            System.out.println(s.toString());
         }
     }
 
