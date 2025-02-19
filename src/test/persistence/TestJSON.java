@@ -7,8 +7,9 @@ import model.Song;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class TestJSON {
-    protected void checkThingy(String title, String artist, Song song) {
+    protected void checkSong(String title, String artist, String path, Song song) {
         assertEquals(title, song.getTitle());
         assertEquals(artist, song.getArtist());
+        assertEquals(path, song.getPath());
     }
 }

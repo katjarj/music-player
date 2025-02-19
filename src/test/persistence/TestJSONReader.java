@@ -17,6 +17,7 @@ class TestJSONReader extends TestJSON {
     void testReaderNonExistentFile() {
         JSONReader reader = new JSONReader("./data/noSuchFile.json");
         try {
+            @SuppressWarnings("unused")
             Playlist pl = reader.read();
             fail("IOException expected");
         } catch (IOException e) {
@@ -42,8 +43,8 @@ class TestJSONReader extends TestJSON {
             Playlist playlist = reader.read();
             List<Song> songs = playlist.getSongs();
             assertEquals(2, songs.size());
-            checkThingy("jazz1", "jazzartist1", songs.get(0));
-            checkThingy("jazz1", "jazzartist2", songs.get(1));
+            checkSong("jazz1", "jazzartist1", "data/jazz1.wav", songs.get(0));
+            checkSong("jazz1", "jazzartist2", "data/jazz2.wav", songs.get(1));
         } catch (IOException e) {
             fail("Couldn't read from file");
         }
