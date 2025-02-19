@@ -1,5 +1,7 @@
 package persistence;
 
+// code sourced, modified from https://github.students.cs.ubc.ca/CPSC210/JsonSerializationDemo 
+
 import org.json.JSONObject;
 
 public interface Writable {
