@@ -13,6 +13,7 @@ import javax.sound.sampled.AudioSystem;
 import javax.sound.sampled.Clip;
 import javax.sound.sampled.LineUnavailableException;
 import javax.sound.sampled.UnsupportedAudioFileException;
+import javax.swing.SwingUtilities;
 
 public class SimpleAudioPlayer {
 
@@ -45,7 +46,8 @@ public class SimpleAudioPlayer {
     }
 
     public static void main(String[] args) throws Exception {
-        new App();
+        // new App();
+        SwingUtilities.invokeLater(() -> new SwingApp()); // start GUI app
     }
 
     // Work as the user enters choice
