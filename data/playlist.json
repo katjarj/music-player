@@ -1,1 +1,5 @@
-{"songs": []}
+{"songs": [{
+    "path": "data/jazz1.wav",
+    "artist": "artist",
+    "title": "jazz"
+}]}

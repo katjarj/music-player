@@ -51,6 +51,7 @@ public class SwingApp extends JFrame {
         JButton removeButton = new JButton("Remove Song");
         JButton saveButton = new JButton("Save Playlist");
         JButton loadButton = new JButton("Load Playlist");
+        JButton startPlayerButton = new JButton("Start Music Player");
 
         gbc.gridy = 0; // first row
         gbc.gridx = 0; // first column
@@ -66,12 +67,18 @@ public class SwingApp extends JFrame {
         gbc.gridx = 1; // second column
         buttonPanel.add(loadButton, gbc);
 
+        gbc.gridy = 2; // third row
+        gbc.gridx = 0; // first column
+        gbc.gridwidth = 2;
+        buttonPanel.add(startPlayerButton, gbc);
+
         add(buttonPanel, BorderLayout.SOUTH);
 
         addButton.addActionListener(e -> addSongToPlaylist());
         removeButton.addActionListener(e -> removeSongFromPlaylist());
         saveButton.addActionListener(e -> savePlaylist());
         loadButton.addActionListener(e -> loadPlaylist());
+        startPlayerButton.addActionListener(e -> pickSong());
 
         setVisible(true);
         viewPlaylist();
@@ -89,6 +96,17 @@ public class SwingApp extends JFrame {
         if (playlistModel.isEmpty()) {
             playlistModel.addElement("Playlist is currently empty.");
         }
+    }
+
+    private void pickSong() {
+        String selected = playlistArea.getSelectedValue();
+        int index = playlistArea.getSelectedIndex();
+        if (selected != null) {
+            useMediaPlayer(playlist.getSongs().get(index));
+        } else {
+            JOptionPane.showMessageDialog(this, "No song selected.");
+        }
+        viewPlaylist();
     }
 
     private void addSongToPlaylist() {
@@ -144,5 +162,16 @@ public class SwingApp extends JFrame {
             JOptionPane.showMessageDialog(this, "Error loading playlist.");
         }
         viewPlaylist();
+    }
+
+    public void useMediaPlayer(Song song) {
+        try {
+            SimpleAudioPlayer audioPlayer = new SimpleAudioPlayer(song.getPath());
+            MediaGUI mediaGUI = new MediaGUI(audioPlayer);
+        }
+
+        catch (Exception ex) {
+            JOptionPane.showMessageDialog(this, "Error with playing sound.");
+        }
     }
 }
