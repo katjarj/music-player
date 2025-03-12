@@ -167,7 +167,7 @@ public class SwingApp extends JFrame {
     public void useMediaPlayer(Song song) {
         try {
             SimpleAudioPlayer audioPlayer = new SimpleAudioPlayer(song.getPath());
-            new MediaGUI(audioPlayer);
+            new MediaGUI(song, audioPlayer);
         }
 
         catch (Exception ex) {
