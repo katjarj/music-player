@@ -74,8 +74,11 @@ public class SwingApp extends JFrame {
         loadButton.addActionListener(e -> loadPlaylist());
 
         setVisible(true);
+        viewPlaylist();
     }
 
+    // in the GUI app, viewPlaylist acts like a "refresh" button for the user's view
+    // of the current playlist
     private void viewPlaylist() {
         playlistModel.clear(); // prevents loading the same song into model twice
         int index = 1;
@@ -83,13 +86,15 @@ public class SwingApp extends JFrame {
             playlistModel.addElement("[" + index + "] " + s.toString());
             index++;
         }
+        if (playlistModel.isEmpty()) {
+            playlistModel.addElement("Playlist is currently empty.");
+        }
     }
 
     private void addSongToPlaylist() {
         String path = JOptionPane.showInputDialog(this, "Enter file path of song:");
         String title = JOptionPane.showInputDialog(this, "Enter song title:");
         String artist = JOptionPane.showInputDialog(this, "Enter song artist:");
-
         try {
             Song newSong = new Song(path);
             newSong.setTitle(title);
