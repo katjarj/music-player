@@ -106,17 +106,14 @@ public class SwingApp extends JFrame {
         if (playlist.getSongs().isEmpty()) {
             JOptionPane.showMessageDialog(this, "Playlist is currently empty.");
         } else {
-            String indexStr = JOptionPane.showInputDialog(this, "Enter index of song to remove:");
-            try {
-                int index = Integer.parseInt(indexStr);
-                if (index > 0 && index <= playlist.getSongs().size()) {
-                    playlist.remove(playlist.getSongs().get(index - 1));
-                    JOptionPane.showMessageDialog(this, "Song removed successfully!");
-                } else {
-                    JOptionPane.showMessageDialog(this, "Invalid index.");
-                }
-            } catch (NumberFormatException e) {
-                JOptionPane.showMessageDialog(this, "Invalid input. Please enter a number.");
+            String selected = playlistArea.getSelectedValue();
+            int index = playlistArea.getSelectedIndex();
+            if (selected != null) {
+                JOptionPane.showMessageDialog(this, "Song removed successfully!");
+                playlistModel.removeElement(selected);
+                playlist.remove(playlist.getSongs().get(index - 1));
+            } else {
+                JOptionPane.showMessageDialog(this, "No song selected.");
             }
         }
         viewPlaylist();
