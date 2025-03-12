@@ -8,7 +8,11 @@ import model.Song;
 import javax.sound.sampled.LineUnavailableException;
 import javax.sound.sampled.UnsupportedAudioFileException;
 import javax.swing.*;
+import javax.swing.border.EmptyBorder;
+
 import java.awt.*;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 import java.io.IOException;
 
 public class MediaGUI extends JFrame {
@@ -17,18 +21,22 @@ public class MediaGUI extends JFrame {
 
     public MediaGUI(Song song, SimpleAudioPlayer player) throws IOException {
         setTitle("Audio Player");
-        setSize(500, 300);
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLayout(new BorderLayout());
         this.player = player;
 
-        // display music icon
-        // JLabel musicIcon = new JLabel();
-        // musicIcon.setIcon(new ImageIcon(
-        // new ImageIcon("data/music-icon.png").getImage()
-        // .getScaledInstance(200, 200, Image.SCALE_SMOOTH)));
+        addWindowListener(new WindowAdapter() {
+            public void windowClosing(WindowEvent e) {
+                try {
+                    stopSong();
+                } catch (Exception e1) {
+                    e1.printStackTrace();
+                }
+            }
+        });
+
         JLabel musicIcon = new JLabel(scaleImage("data/music-icon.png", 200, 200));
         musicIcon.setHorizontalAlignment(JLabel.CENTER);
+        musicIcon.setBorder(new EmptyBorder(10, 5, 10, 5));
         add(musicIcon, BorderLayout.NORTH);
 
         // display song title
@@ -89,6 +97,7 @@ public class MediaGUI extends JFrame {
 
     public void stopSong() throws UnsupportedAudioFileException, IOException, LineUnavailableException {
         player.stop();
+        dispose();
     }
 
     // EFFECTS: creates scaled image (separate method to improve readability of
