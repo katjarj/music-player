@@ -78,8 +78,10 @@ public class SwingApp extends JFrame {
 
     private void viewPlaylist() {
         playlistModel.clear(); // prevents loading the same song into model twice
+        int index = 1;
         for (Song s : playlist.getSongs()) {
-            playlistModel.addElement(s.toString());
+            playlistModel.addElement("[" + index + "] " + s.toString());
+            index++;
         }
     }
 
