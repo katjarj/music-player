@@ -20,7 +20,7 @@ public class MediaGUI extends JFrame {
     private SimpleAudioPlayer player;
 
     public MediaGUI(Song song, SimpleAudioPlayer player) throws IOException {
-        setTitle("Audio Player");
+        setTitle("Song Player");
         setLayout(new BorderLayout());
         this.player = player;
 

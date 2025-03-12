@@ -30,7 +30,7 @@ public class SwingApp extends JFrame {
         jsonReader = new JSONReader(JSON_STORE);
 
         // basic window details
-        setTitle("MP3 Player");
+        setTitle("Music Player");
         setSize(400, 300);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLayout(new BorderLayout());
@@ -134,7 +134,7 @@ public class SwingApp extends JFrame {
             if (selected != null) {
                 JOptionPane.showMessageDialog(this, "Song removed successfully!");
                 playlistModel.removeElement(selected);
-                playlist.remove(playlist.getSongs().get(index - 1));
+                playlist.remove(playlist.getSongs().get(index));
             } else {
                 JOptionPane.showMessageDialog(this, "No song selected.");
             }
