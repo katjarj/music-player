@@ -48,10 +48,15 @@ public class SwingApp extends JFrame {
         gbc.insets = new Insets(5, 5, 5, 5);
 
         JButton addButton = new JButton("Add Song");
+        addButton.setToolTipText("Add a local file to the playlist.");
         JButton removeButton = new JButton("Remove Song");
+        removeButton.setToolTipText("Remove the selected/highlighted song from the playlist.");
         JButton saveButton = new JButton("Save Playlist");
+        saveButton.setToolTipText("Save the current playlist to file.");
         JButton loadButton = new JButton("Load Playlist");
+        loadButton.setToolTipText("Load your saved playlist from file.");
         JButton startPlayerButton = new JButton("Start Music Player");
+        startPlayerButton.setToolTipText("Begin playback for the selected/highlighted song.");
 
         gbc.gridy = 0; // first row
         gbc.gridx = 0; // first column

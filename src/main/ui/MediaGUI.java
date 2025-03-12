@@ -49,8 +49,11 @@ public class MediaGUI extends JFrame {
         JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.CENTER, 20, 10));
 
         JButton button1 = createIconButton("", "data/play.png");
+        button1.setToolTipText("Resume");
         JButton button2 = createIconButton("", "data/pause.png");
+        button2.setToolTipText("Pause");
         JButton button3 = createIconButton("", "data/stop.png");
+        button3.setToolTipText("Stop");
 
         button1.addActionListener(e -> {
             try {
