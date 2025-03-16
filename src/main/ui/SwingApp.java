@@ -9,6 +9,7 @@ import model.Song;
 import persistence.JSONReader;
 import persistence.JSONWriter;
 
+// swing-based GUI -- this part is for the playlist management window
 public class SwingApp extends JFrame {
 
     private static final String JSON_STORE = "./data/playlist.json";
@@ -24,6 +25,7 @@ public class SwingApp extends JFrame {
     // backend model of list
     private DefaultListModel<String> playlistModel;
 
+    // constructor
     public SwingApp() {
         playlist = new Playlist();
         jsonWriter = new JSONWriter(JSON_STORE);
@@ -89,8 +91,7 @@ public class SwingApp extends JFrame {
         viewPlaylist();
     }
 
-    // in the GUI app, viewPlaylist acts like a "refresh" button for the user's view
-    // of the current playlist
+    // EFFECTS: like a "refresh" button for the user's view of the current playlist
     private void viewPlaylist() {
         playlistModel.clear(); // prevents loading the same song into model twice
         int index = 1;
@@ -103,6 +104,8 @@ public class SwingApp extends JFrame {
         }
     }
 
+    // EFFECTS: if a song is highlighted, start the media player for the song;
+    // otherwise, open a dialog saying there is no song selected
     private void pickSong() {
         String selected = playlistArea.getSelectedValue();
         int index = playlistArea.getSelectedIndex();
@@ -114,6 +117,7 @@ public class SwingApp extends JFrame {
         viewPlaylist();
     }
 
+    // EFFECTS: adds song to playlist based on inputted file path, title, and artist
     private void addSongToPlaylist() {
         String path = JOptionPane.showInputDialog(this, "Enter file path of song:");
         String title = JOptionPane.showInputDialog(this, "Enter song title:");
@@ -130,6 +134,9 @@ public class SwingApp extends JFrame {
         viewPlaylist();
     }
 
+    // EFFECTS: if a song is highlighted/selected, remove the selected song;
+    // if the playlist is empty, open a dialog saying the playlist is empty;
+    // otherwise, open a dialog saying there is no song selected
     private void removeSongFromPlaylist() {
         if (playlist.getSongs().isEmpty()) {
             JOptionPane.showMessageDialog(this, "Playlist is currently empty.");
@@ -147,6 +154,7 @@ public class SwingApp extends JFrame {
         viewPlaylist();
     }
 
+    // EFFECTS: saves current playlist to file
     private void savePlaylist() {
         try {
             jsonWriter.open();
@@ -159,6 +167,7 @@ public class SwingApp extends JFrame {
         viewPlaylist();
     }
 
+    // EFFECTS: loads playlist from file
     private void loadPlaylist() {
         try {
             playlist = jsonReader.read();
@@ -169,6 +178,7 @@ public class SwingApp extends JFrame {
         viewPlaylist();
     }
 
+    // opens the audio player and the music player GUI for the given song
     public void useMediaPlayer(Song song) {
         try {
             SimpleAudioPlayer audioPlayer = new SimpleAudioPlayer(song.getPath());

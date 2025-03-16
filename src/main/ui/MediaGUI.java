@@ -15,10 +15,12 @@ import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 import java.io.IOException;
 
+// the GUI for the music player (the part that plays the songs)
 public class MediaGUI extends JFrame {
 
     private SimpleAudioPlayer player;
 
+    // constructor
     public MediaGUI(Song song, SimpleAudioPlayer player) throws IOException {
         setTitle("Song Player");
         setLayout(new BorderLayout());
@@ -86,25 +88,28 @@ public class MediaGUI extends JFrame {
         setVisible(true);
     }
 
+    // EFFECTS: plays song
     public void playSong() {
         player.play();
     }
 
+    // EFFECTS: pauses song
     public void pauseSong() {
         player.pause();
     }
 
+    // EFFECTS: resumes paused song
     public void resumeSong() throws UnsupportedAudioFileException, IOException, LineUnavailableException {
         player.resumeAudio();
     }
 
+    // EFFECTS: stops song
     public void stopSong() throws UnsupportedAudioFileException, IOException, LineUnavailableException {
         player.stop();
         dispose();
     }
 
-    // EFFECTS: creates scaled image (separate method to improve readability of
-    // code)
+    // EFFECTS: creates scaled image (separate method to improve code readability)
     private ImageIcon scaleImage(String path, int width, int height) {
         ImageIcon icon = new ImageIcon(path);
         Image scaledImage = icon.getImage().getScaledInstance(width, height, Image.SCALE_SMOOTH);

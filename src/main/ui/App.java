@@ -10,6 +10,7 @@ import model.Playlist;
 import persistence.JSONWriter;
 import persistence.JSONReader;
 
+// the terminal-based application (created in phase 1)
 public class App {
 
     private static final String JSON_STORE = "./data/playlist.json";
