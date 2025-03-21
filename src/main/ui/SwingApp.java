@@ -34,6 +34,7 @@ public class SwingApp extends JFrame {
         // basic window details
         setTitle("Music Player");
         setSize(400, 300);
+        setLocation(200, 200);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLayout(new BorderLayout());
 
