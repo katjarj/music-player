@@ -5,8 +5,11 @@ import org.junit.jupiter.api.Test;
 
 import java.util.Calendar;
 import java.util.Date;
+import java.util.HashSet;
+import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 
 /**
  * Unit tests for the Event class
@@ -21,18 +24,34 @@ public class TestEvent {
 	
 	@BeforeEach
 	public void runBefore() {
-		e = new Event("Sensor open at door");   // (1)
+		e = new Event("Added song");   // (1)
 		d = Calendar.getInstance().getTime();   // (2)
 	}
 	
 	@Test
 	public void testEvent() {
-		assertEquals("Sensor open at door", e.getDescription());
+		assertEquals("Added song", e.getDescription());
 		assertEquals(d, e.getDate());
 	}
 
 	@Test
 	public void testToString() {
-		assertEquals(d.toString() + "\n" + "Sensor open at door", e.toString());
+		assertEquals(d.toString() + "\n" + "Added song", e.toString());
 	}
+
+    @Test
+    public void testHashCode() {
+        Set<Event> hs = new HashSet<>();
+        hs.add(e);
+        assertEquals(Set.of(e), hs);
+    }
+
+    @SuppressWarnings("unlikely-arg-type")
+    @Test
+    public void testEquals() {
+        assertEquals(e, e);
+        assertFalse(e.equals(null));
+        assertFalse(e.equals(new Event("Added song 2")));
+        assertFalse(e.equals(d));
+    }
 }
