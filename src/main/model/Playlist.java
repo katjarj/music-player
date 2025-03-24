@@ -12,7 +12,7 @@ import persistence.Writable;
 // a class representing a playlist that contains songs
 public class Playlist implements Writable {
 
-    List<Song> songs;
+    private List<Song> songs;
 
     // constructor
     public Playlist() {
