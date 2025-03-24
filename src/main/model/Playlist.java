@@ -24,6 +24,8 @@ public class Playlist implements Writable {
     public void add(Song song) {
         if (!songs.contains(song)) {
             songs.add(song);
+            EventLog.getInstance().logEvent(
+                    new Event("Added song: " + song.getTitle() + " - " + song.getArtist() + " - " + song.getPath()));
         }
     }
 
@@ -31,6 +33,8 @@ public class Playlist implements Writable {
     // EFFECTS: removes given song from playlist
     public void remove(Song song) {
         songs.remove(song);
+        EventLog.getInstance().logEvent(
+                new Event("Removed song: " + song.getTitle() + " - " + song.getArtist() + " - " + song.getPath()));
     }
 
     // EFFECTS: gets songs
@@ -53,7 +57,8 @@ public class Playlist implements Writable {
         for (Song s : songs) {
             jsonArray.put(s.toJson());
         }
-
+        EventLog.getInstance().logEvent(
+            new Event("Saved playlist to JSON"));
         return jsonArray;
     }
 }
