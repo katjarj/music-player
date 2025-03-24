@@ -44,7 +44,7 @@ Why is this project of interest to me?
 - If needed, hover over any of the three buttons and a tooltip will appear with the button's associated action.
 
 ### Sample Event Log
-As required for Phase 4: Part 2 of this project, here is a sample of the log that might be printed upon close the app:
+As required for Phase 4: Part 2 of this project, here is a sample of the log that might be printed upon closing the app:
     
     EVENT LOG:
 
