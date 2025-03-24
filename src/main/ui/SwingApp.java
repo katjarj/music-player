@@ -21,6 +21,8 @@ public class SwingApp extends JFrame {
     private JSONWriter jsonWriter;
     private JSONReader jsonReader;
 
+    private EventLog eventLog;
+
     // interactive list of songs
     private JList<String> playlistArea;
 
@@ -44,9 +46,9 @@ public class SwingApp extends JFrame {
         addWindowListener(new java.awt.event.WindowAdapter() {
             @Override
             public void windowClosing(java.awt.event.WindowEvent windowEvent) {
-                EventLog el = EventLog.getInstance();
+                eventLog = EventLog.getInstance();
                 System.out.println("\nEVENT LOG:\n");
-                for (Event e : el) {
+                for (Event e : eventLog) {
                     System.out.println(e.getDescription());
                 }
                 System.out.println();
