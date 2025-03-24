@@ -42,3 +42,13 @@ Why is this project of interest to me?
 - To **resume** a paused song: Click the left button (with the play icon).
 - To **stop** playback and close the player: Click the right button (with the stop icon) or close the window.
 - If needed, hover over any of the three buttons and a tooltip will appear with the button's associated action.
+
+### Sample Event Log
+As required for Phase 4: Part 2 of this project, here is a sample of the log that might be printed upon close the app:
+    
+    EVENT LOG:
+
+    Added song: JazzSong - ArtistName - data/jazz1.wav
+    Added song: Second Jazz Song - AnotherArtist - data/jazz2.wav
+    Removed song: JazzSong - ArtistName - data/jazz1.wav
+    Saved playlist to JSON
