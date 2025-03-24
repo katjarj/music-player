@@ -28,6 +28,7 @@ Why is this project of interest to me?
 ## Usage Instructions
 
 ### Main Menu:
+
 - To **add** a song to your playlist: Click the "Add Song" button, then enter the song path (absolute or relative), followed by the song title and artist.
 - To **remove** a song from your playlist: Select (click) the song you wish to remove, then click the "Remove Song" button.
 - To **load** a playlist from file: Click the "Load Playlist" button.
@@ -37,6 +38,7 @@ Why is this project of interest to me?
 - If needed, hover over any of the buttons and a tooltip will appear with more information.
 
 ### Music Player Menu:
+
 - The selected song will automatically play upon starting the music player.
 - To **pause** the song: Click the middle button (with the pause icon).
 - To **resume** a paused song: Click the left button (with the play icon).
@@ -44,6 +46,7 @@ Why is this project of interest to me?
 - If needed, hover over any of the three buttons and a tooltip will appear with the button's associated action.
 
 ### Sample Event Log
+
 As required for Phase 4: Part 2 of this project, here is a sample of the log that might be printed upon closing the app:
     
     EVENT LOG:
@@ -52,3 +55,11 @@ As required for Phase 4: Part 2 of this project, here is a sample of the log tha
     Added song: Second Jazz Song - AnotherArtist - data/jazz2.wav
     Removed song: JazzSong - ArtistName - data/jazz1.wav
     Saved playlist to JSON
+
+### UML Diagram Reflection
+
+As required for Phase 4: Part 3 of this project, I've reflected upon the UML diagram I created, and I've realized a way that I could refactor this code in a future version of this project.
+
+Since there is a lot of duplication between the `App` and `SwingApp` classes (as they are both used for the same purpose, but with UI in the terminal and using Swing, respectively), I could rename `App` to `TerminalApp` and have both `TerminalApp` and `SwingApp` extend an abstract class `App`.
+
+With this change, I no longer need to have the duplicate fields referring to `Playlist`, `JSONReader`, and `JSONWriter`, which simplifies the connections between my classes.
