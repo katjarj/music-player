@@ -4,6 +4,8 @@ import javax.swing.*;
 import java.awt.*;
 import java.io.IOException;
 
+import model.EventLog;
+import model.Event;
 import model.Playlist;
 import model.Song;
 import persistence.JSONReader;
@@ -35,8 +37,22 @@ public class SwingApp extends JFrame {
         setTitle("Music Player");
         setSize(400, 300);
         setLocation(200, 200);
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
         setLayout(new BorderLayout());
+
+        // window listener for custom close behavior
+        addWindowListener(new java.awt.event.WindowAdapter() {
+            @Override
+            public void windowClosing(java.awt.event.WindowEvent windowEvent) {
+                EventLog el = EventLog.getInstance();
+                System.out.println("\nEVENT LOG:\n");
+                for (Event e : el) {
+                    System.out.println(e.getDescription());
+                }
+                System.out.println();
+                System.exit(0); // Ensures application exits
+            }
+        });
 
         // playlist viewing area
         playlistModel = new DefaultListModel<>();
